@@ -1,0 +1,17 @@
+services:
+  postgres:
+    image: postgres:17
+    container_name: biblioteca-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${DB_USER:-biblioteca}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Define POSTGRES_PASSWORD in .env}
+      POSTGRES_DB: ${DB_NAME:-biblioteca_db}
+    ports:
+      - "${DB_PORT:-5434}:5432"
+    volumes:
+      - biblioteca_pgdata:/var/lib/postgresql/data
+      - ./database/01_schema.sql:/docker-entrypoint-initdb.d/01_schema.sql:ro
+
+volumes:
+  biblioteca_pgdata:
