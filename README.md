@@ -48,9 +48,9 @@ La API escucha en `http://localhost:3000`. TypeORM mantiene
 ## Modelo de datos
 
 El DER preliminar separa identidad, catálogo y circulación. En este primer
-incremento el SQL crea `persona`, `usuario`, `rol` y `usuario_rol`; el CRUD
-implementado es únicamente el de `persona`. Las entidades de catálogo y
-circulación quedan para la continuación del laboratorio.
+incremento el SQL crea `persona`, `usuario`, `rol` y `usuario_rol`; el backend
+implementa el CRUD de `persona` y `rol`. Las entidades de catálogo y circulación
+quedan para la continuación del laboratorio.
 
 ```mermaid
 erDiagram
@@ -121,13 +121,13 @@ una evidencia independiente.
 
 ## API Persona
 
-| Método | Ruta | Resultado |
-| --- | --- | --- |
-| `POST` | `/persona` | Crea una persona y retorna `201` |
-| `GET` | `/persona` | Lista personas |
-| `GET` | `/persona/:id` | Consulta por UUID |
-| `PATCH` | `/persona/:id` | Actualiza campos enviados |
-| `DELETE` | `/persona/:id` | Elimina y retorna `204` |
+| Método   | Ruta           | Resultado                        |
+| -------- | -------------- | -------------------------------- |
+| `POST`   | `/persona`     | Crea una persona y retorna `201` |
+| `GET`    | `/persona`     | Lista personas                   |
+| `GET`    | `/persona/:id` | Consulta por UUID                |
+| `PATCH`  | `/persona/:id` | Actualiza campos enviados        |
+| `DELETE` | `/persona/:id` | Elimina y retorna `204`          |
 
 El DTO valida nombres, apellidos, identificación, correo y teléfono. Los UUID
 incorrectos retornan `400`, los recursos inexistentes `404` y los datos no
@@ -162,8 +162,28 @@ Pruebas y compilación:
 ```powershell
 Set-Location backend
 npm test
+npm run test:cov -- --runTestsByPath src/persona/persona.service.spec.ts
 npm run build
 ```
+
+Las pruebas unitarias de `PersonaService` usan Jest y mocks del repositorio;
+no requieren Docker, PostgreSQL ni el servidor NestJS. El reporte HTML de
+cobertura queda en `backend/coverage/lcov-report/index.html`, excluido de Git.
+La matriz de casos y los resultados del laboratorio están en
+[`backend/docs/laboratorio-02-pruebas-unitarias.md`](backend/docs/laboratorio-02-pruebas-unitarias.md).
+
+## Integración continua
+
+El workflow `.github/workflows/ci.yml` se ejecuta en cada push y pull request.
+Instala las dependencias con `npm ci`, ejecuta las pruebas unitarias con
+cobertura, compila el backend y ejecuta las pruebas de integración contra un
+servicio PostgreSQL 17 aislado. El job de integración usa una contraseña fija
+solo para ese contenedor efímero; no requiere configurar secretos en GitHub. El
+lint y las pruebas unitarias incluyen también el módulo `rol`.
+
+Localmente, `npm run test:unit` no requiere PostgreSQL; `npm run test:integration`
+requiere la base `biblioteca_test_db` en el puerto `5435` y la variable
+`DB_TEST_PASSWORD`.
 
 ## Git
 
