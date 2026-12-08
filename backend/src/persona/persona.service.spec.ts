@@ -1,3 +1,4 @@
+
 import {
   afterEach,
   beforeEach,
@@ -58,13 +59,14 @@ describe('PersonaService', () => {
 
   beforeEach(async () => {
     const persona = makePersona();
+
     repository = {
       create: jest.fn((dto: DeepPartial<Persona>) =>
         Object.assign(new Persona(), persona, dto),
       ),
       save: jest.fn(async (value: Persona) => value),
-      find: jest.fn(async (_options?: FindManyOptions<Persona>) => [persona]),
-      findOneBy: jest.fn(async (_where: FindOptionsWhere<Persona>) => persona),
+      find: jest.fn(async () => [persona]),
+      findOneBy: jest.fn(async () => persona),
       merge: jest.fn((value: Persona, dto: DeepPartial<Persona>) =>
         Object.assign(value, dto),
       ),
@@ -165,6 +167,7 @@ describe('PersonaService', () => {
     await expect(
       service.update(PERSONA_ID, { telefono: '0989898980' }),
     ).rejects.toThrow(NotFoundException);
+
     expect(repository.merge).not.toHaveBeenCalled();
     expect(repository.save).not.toHaveBeenCalled();
   });
@@ -181,7 +184,10 @@ describe('PersonaService', () => {
   it('C10: rechaza la eliminación de una persona inexistente', async () => {
     repository.findOneBy.mockResolvedValue(null);
 
-    await expect(service.remove(PERSONA_ID)).rejects.toThrow(NotFoundException);
+    await expect(service.remove(PERSONA_ID)).rejects.toThrow(
+      NotFoundException,
+    );
+
     expect(repository.remove).not.toHaveBeenCalled();
   });
 });

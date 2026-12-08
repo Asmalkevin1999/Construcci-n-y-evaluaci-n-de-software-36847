@@ -172,6 +172,18 @@ cobertura queda en `backend/coverage/lcov-report/index.html`, excluido de Git.
 La matriz de casos y los resultados del laboratorio están en
 [`backend/docs/laboratorio-02-pruebas-unitarias.md`](backend/docs/laboratorio-02-pruebas-unitarias.md).
 
+## Integración continua
+
+El workflow `.github/workflows/ci.yml` se ejecuta en cada push y pull request.
+Instala las dependencias con `npm ci`, ejecuta las pruebas unitarias con
+cobertura, compila el backend y ejecuta las pruebas de integración contra un
+servicio PostgreSQL 17 aislado. Para el job de integración, configura el secreto
+`DB_TEST_PASSWORD` en GitHub en **Settings > Secrets and variables > Actions**.
+
+Localmente, `npm run test:unit` no requiere PostgreSQL; `npm run test:integration`
+requiere la base `biblioteca_test_db` en el puerto `5435` y la variable
+`DB_TEST_PASSWORD`.
+
 ## Git
 
 El repositorio usa `master` como base y las ramas de trabajo `pruebas` y
