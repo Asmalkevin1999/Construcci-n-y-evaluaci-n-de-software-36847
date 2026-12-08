@@ -41,8 +41,8 @@ jobs:
       - name: Ejecutar ESLint
         run: npx eslint "src/**/*.ts"
 
-      - name: Pruebas unitarias y cobertura de PersonaService
-        run: npm run test:unit -- --coverage --collectCoverageFrom=src/persona/persona.service.ts
+      - name: Pruebas unitarias y cobertura de servicios
+        run: npm run test:unit -- --coverage "--collectCoverageFrom=src/{persona,rol}/**/*.service.ts"
 
       - name: Compilar backend NestJS
         run: npm run build
@@ -51,7 +51,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: cobertura-persona
+          name: cobertura-servicios
           path: backend/coverage/
           if-no-files-found: warn
 

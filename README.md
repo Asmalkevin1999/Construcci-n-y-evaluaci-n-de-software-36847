@@ -48,9 +48,9 @@ La API escucha en `http://localhost:3000`. TypeORM mantiene
 ## Modelo de datos
 
 El DER preliminar separa identidad, catálogo y circulación. En este primer
-incremento el SQL crea `persona`, `usuario`, `rol` y `usuario_rol`; el CRUD
-implementado es únicamente el de `persona`. Las entidades de catálogo y
-circulación quedan para la continuación del laboratorio.
+incremento el SQL crea `persona`, `usuario`, `rol` y `usuario_rol`; el backend
+implementa el CRUD de `persona` y `rol`. Las entidades de catálogo y circulación
+quedan para la continuación del laboratorio.
 
 ```mermaid
 erDiagram
@@ -179,6 +179,7 @@ Instala las dependencias con `npm ci`, ejecuta las pruebas unitarias con
 cobertura, compila el backend y ejecuta las pruebas de integración contra un
 servicio PostgreSQL 17 aislado. Para el job de integración, configura el secreto
 `DB_TEST_PASSWORD` en GitHub en **Settings > Secrets and variables > Actions**.
+El lint y las pruebas unitarias incluyen también el módulo `rol`.
 
 Localmente, `npm run test:unit` no requiere PostgreSQL; `npm run test:integration`
 requiere la base `biblioteca_test_db` en el puerto `5435` y la variable
